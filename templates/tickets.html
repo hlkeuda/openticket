@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ t('Tickets') }} — OpenTicket{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="toolbar">
+    <h1>{{ t('Tickets') }}</h1>
+    <a class="btn primary" href="{{ url_for('new_ticket') }}">{{ t('New ticket') }}</a>
+  </div>
+
+  <form method="get" class="filters">
+    <input type="search" name="q" value="{{ q }}" placeholder="{{ t('Search…') }}">
+    <select name="status">
+      <option value="">{{ t('All') }}</option>
+      {% for s in statuses %}
+        <option value="{{ s }}" {% if s == status %}selected{% endif %}>{{ t(status_labels[s]) }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">{{ t('Search') }}</button>
+  </form>
+
+  {% if page.items %}
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>{{ t('Subject') }}</th><th>{{ t('Status') }}</th>
+          <th>{{ t('Priority') }}</th><th>{{ t('Created') }}</th><th>{{ t('Updated') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ticket in page.items %}
+          <tr>
+            <td>{{ ticket.id }}</td>
+            <td><a href="{{ url_for('ticket_detail', ticket_id=ticket.id) }}">{{ ticket.subject }}</a></td>
+            <td><span class="badge status-{{ ticket.status }}">{{ t(status_labels[ticket.status]) }}</span></td>
+            <td><span class="prio prio-{{ ticket.priority }}">{{ t(ticket.priority|capitalize) }}</span></td>
+            <td>{{ ticket.created_at|dt }}</td>
+            <td>{{ ticket.updated_at|dt }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="pagination">
+      {% if page.has_prev %}<a href="?q={{ q }}&status={{ status }}&page={{ page.prev_num }}">‹</a>{% endif %}
+      <span>{{ page.page }} / {{ page.pages }}</span>
+      {% if page.has_next %}<a href="?q={{ q }}&status={{ status }}&page={{ page.next_num }}">›</a>{% endif %}
+    </div>
+  {% else %}
+    <p class="muted">{{ t('No tickets found') }}.</p>
+  {% endif %}
+</div>
+{% endblock %}

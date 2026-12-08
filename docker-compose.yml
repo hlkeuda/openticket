@@ -1,0 +1,22 @@
+services:
+  openticket:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-please-change-me}
+      BASE_URL: ${BASE_URL:-http://localhost:5000}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-admin@example.com}
+      DATABASE_URL: sqlite:////app/data/openticket.db
+      MAIL_ENABLED: ${MAIL_ENABLED:-0}
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USER: ${MAIL_USER:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+    volumes:
+      - uploads:/app/uploads
+      - data:/app/data
+volumes:
+  uploads:
+  data:

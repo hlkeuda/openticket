@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}#{{ ticket.id }} {{ ticket.subject }} — OpenTicket{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="toolbar">
+    <h1>#{{ ticket.id }} · {{ ticket.subject }}</h1>
+    <span class="badge status-{{ ticket.status }}">{{ t(status_labels[ticket.status]) }}</span>
+  </div>
+
+  <div class="meta">
+    <div><strong>{{ t('Created by') }}:</strong> {{ ticket.creator.name }} ({{ ticket.created_at|dt }})</div>
+    <div><strong>{{ t('Category') }}:</strong> {{ t(ticket.category|capitalize) }}</div>
+    <div><strong>{{ t('Priority') }}:</strong> {{ t(ticket.priority|capitalize) }}</div>
+    <div><strong>{{ t('Assignee') }}:</strong>
+      {% if ticket.assignee %}{{ ticket.assignee.name }}{% else %}{{ t('Unassigned') }}{% endif %}</div>
+  </div>
+
+  <div class="description">{{ ticket.description }}</div>
+
+  {% set main_attachments = ticket.attachments.filter_by(comment_id=None).all() %}
+  {% if main_attachments %}
+    <div class="attachments">
+      <strong>{{ t('Attachments') }}:</strong>
+      {% for att in main_attachments %}
+        <a class="chip" href="{{ url_for('download_attachment', attachment_id=att.id) }}">📎 {{ att.original_name }} ({{ att.size|filesize }})</a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if user.is_staff %}
+    <div class="staff-actions">
+      <form method="post" class="inline-form">
+        <input type="hidden" name="action" value="status">
+        <label>{{ t('Change status') }}
+          <select name="status">
+            {% for s in statuses %}
+              <option value="{{ s }}" {% if s == ticket.status %}selected{% endif %}>{{ t(status_labels[s]) }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button type="submit">{{ t('Save') }}</button>
+      </form>
+
+      <form method="post" class="inline-form">
+        <input type="hidden" name="action" value="assign">
+        <label>{{ t('Assign to') }}
+          <select name="assignee_id">
+            <option value="0">{{ t('Unassigned') }}</option>
+            {% for s in staff %}
+              <option value="{{ s.id }}" {% if s.id == ticket.assignee_id %}selected{% endif %}>{{ s.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button type="submit">{{ t('Assign') }}</button>
+      </form>
+    </div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>{{ t('Comments') }} ({{ ticket.comments.count() }})</h2>
+  {% for comment in ticket.comments %}
+    <div class="comment {% if comment.is_system %}system{% endif %}">
+      <div class="comment-head">
+        <strong>{{ comment.author.name }}</strong>
+        <span class="muted">{{ comment.created_at|dt }}</span>
+        {% if comment.is_system %}<span class="badge">⚙</span>{% endif %}
+      </div>
+      <div class="comment-body">{{ comment.body }}</div>
+      {% for att in comment.attachments %}
+        <a class="chip" href="{{ url_for('download_attachment', attachment_id=att.id) }}">📎 {{ att.original_name }} ({{ att.size|filesize }})</a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">{{ t('Comments') }} —</p>
+  {% endfor %}
+
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="action" value="comment">
+    <label>{{ t('Add comment') }}
+      <textarea name="body" rows="4" required></textarea>
+    </label>
+    <label>{{ t('Attach files') }}
+      <input type="file" name="attachments" multiple>
+    </label>
+    <div class="row">
+      <button type="submit">{{ t('Send') }}</button>
+    </div>
+  </form>
+  {% if user.is_staff and ticket.status != 'resolved' %}
+    <form method="post" style="margin-top:0.5rem">
+      <input type="hidden" name="action" value="resolve">
+      <button type="submit" class="secondary">✔ {{ t('mark as resolved') }}</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

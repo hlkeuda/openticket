@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ t('New ticket') }} — OpenTicket{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>{{ t('New ticket') }}</h1>
+  <form method="post" enctype="multipart/form-data">
+    <label>{{ t('Subject') }}
+      <input type="text" name="subject" required maxlength="200" autofocus>
+    </label>
+    <label>{{ t('Description') }}
+      <textarea name="description" rows="7" required></textarea>
+    </label>
+    <div class="row">
+      <label>{{ t('Category') }}
+        <select name="category">
+          {% for c in categories %}<option value="{{ c }}">{{ t(c|capitalize) }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>{{ t('Priority') }}
+        <select name="priority">
+          {% for p in priorities %}
+            <option value="{{ p }}" {% if p == 'normal' %}selected{% endif %}>{{ t(p|capitalize) }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <label>{{ t('Attachments') }}
+      <input type="file" name="attachments" multiple>
+    </label>
+    <button type="submit">{{ t('Send') }}</button>
+  </form>
+</div>
+{% endblock %}

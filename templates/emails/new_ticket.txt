@@ -1,0 +1,9 @@
+{% extends "emails/base.txt" %}
+{% block body %}
+{{ t('New ticket') }} — {{ t('Created by') }} {{ ticket.creator.name }}
+
+{{ t('Priority') }}: {{ ticket.priority }}
+{{ t('Category') }}: {{ ticket.category }}
+
+{{ ticket.description }}
+{% endblock %}

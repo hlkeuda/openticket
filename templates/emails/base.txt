@@ -1,0 +1,3 @@
+Ticket #{{ ticket.id }}: {{ ticket.subject }}
+{{ config['BASE_URL'] }}/tickets/{{ ticket.id }}
+{% block body %}{% endblock %}

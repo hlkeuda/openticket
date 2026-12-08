@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ t('Log in') }} — OpenTicket{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>{{ t('Log in') }}</h1>
+  <form method="post">
+    <label>{{ t('Email') }}
+      <input type="email" name="email" required autofocus>
+    </label>
+    <label>{{ t('Password') }}
+      <input type="password" name="password" required>
+    </label>
+    <button type="submit">{{ t('Log in') }}</button>
+  </form>
+  <p class="muted">{{ t('Register') }}? <a href="{{ url_for('register') }}">{{ t('Register') }}</a></p>
+</div>
+{% endblock %}

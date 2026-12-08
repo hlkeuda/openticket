@@ -1,0 +1,6 @@
+{% extends "emails/base.txt" %}
+{% block body %}
+{{ t('Comments') }} — {{ comment.author.name }}:
+
+{{ comment.body }}
+{% endblock %}

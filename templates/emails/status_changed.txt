@@ -1,0 +1,4 @@
+{% extends "emails/base.txt" %}
+{% block body %}
+{{ actor.name }} {{ t('changed the status to') }}: {{ new_status }}
+{% endblock %}

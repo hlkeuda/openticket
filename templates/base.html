@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="{{ session.get('lang', config['DEFAULT_LANG']) }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}OpenTicket{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('dashboard') }}">🎫 OpenTicket</a>
+  <nav>
+    {% if session.get('user_id') %}
+      <a href="{{ url_for('dashboard') }}">{{ t('Dashboard') }}</a>
+      <a href="{{ url_for('tickets') }}">{{ t('Tickets') }}</a>
+      <a href="{{ url_for('new_ticket') }}">{{ t('New ticket') }}</a>
+      {% if current_user() and current_user().is_admin %}
+        <a href="{{ url_for('admin_users') }}">{{ t('Admin panel') }}</a>
+      {% endif %}
+      <span class="spacer"></span>
+      <a href="{{ url_for('set_lang', lang='fi') }}" class="lang">FI</a>
+      <a href="{{ url_for('set_lang', lang='en') }}" class="lang">EN</a>
+      <span class="whoami">{{ current_user().name }}</span>
+      <a href="{{ url_for('logout') }}">{{ t('Log out') }}</a>
+    {% else %}
+      <span class="spacer"></span>
+      <a href="{{ url_for('set_lang', lang='fi') }}" class="lang">FI</a>
+      <a href="{{ url_for('set_lang', lang='en') }}" class="lang">EN</a>
+      <a href="{{ url_for('login') }}">{{ t('Log in') }}</a>
+      <a href="{{ url_for('register') }}">{{ t('Register') }}</a>
+    {% endif %}
+  </nav>
+</header>
+
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash flash-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <p>OpenTicket — GPL-3.0 · {{ t('Welcome') }}!</p>
+</footer>
+</body>
+</html>

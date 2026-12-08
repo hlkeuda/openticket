@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ t('Users') }} — OpenTicket{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ t('Admin panel') }} — {{ t('Users') }}</h1>
+  <table>
+    <thead>
+      <tr><th>{{ t('Name') }}</th><th>{{ t('Email') }}</th><th>{{ t('Role') }}</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+        <tr>
+          <td>{{ u.name }}</td>
+          <td>{{ u.email }}</td>
+          <td>
+            <form method="post" action="{{ url_for('change_role', user_id=u.id) }}" class="inline-form">
+              <select name="role">
+                {% for r in roles %}
+                  <option value="{{ r }}" {% if r == u.role %}selected{% endif %}>{{ t(r|capitalize) }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit">{{ t('Save') }}</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

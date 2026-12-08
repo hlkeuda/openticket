@@ -1,0 +1,9 @@
+*.db
+*.sqlite
+uploads/
+.env
+__pycache__/
+*.pyc
+instance/
+.venv/
+venv/
