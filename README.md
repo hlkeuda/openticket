@@ -47,13 +47,18 @@ ylläpitäjän oikeudet.
 docker compose up -d --build
 ```
 
-## Asennus ilmaiseen pilveen (Render)
+## Asennus ilmaiseen pilveen
 
-1. Vie tämä repo GitHubiin.
-2. Renderissä: **New → Web Service**, valitse repo.
-3. Build: `pip install -r requirements.txt` · Start: `waitress-serve --host=0.0.0.0 --port=10000 wsgi:app`
-4. Lisää ympäristömuuttujat (`.env.example` mallin mukaan). SQLite riittää
-   kokeiluun; jatkuvaa käyttöä varten lisää ilmainen Postgres ja `DATABASE_URL`.
+Valitse käyttötarkoituksen mukaan:
+
+- **[PythonAnywhere](DEPLOY_PYTHONANYWHERE.md)** — helpoin aloitus: aina päällä
+  oleva ilmainen web-sovellus, ei korttia. Sopii pilotin ja opetuskäyttöön.
+- **[Google Cloud Always Free](DEPLOY_GCP.md)** — vakituinen palvelin (e2-micro,
+  ei vanhene) + yöllinen varmuuskopio Cloudflare R2:een + siirto-ohje
+  PythonAnywherelta. Suositus yrityskäyttöön.
+- **Render** (kokeilutason): New Web Service → build `pip install -r requirements.txt`,
+  start `waitress-serve --host=0.0.0.0 --port=10000 wsgi:app`. Huom: ilmaisella
+  tasolla nukahtaa 15 min epäaktiivisuuteen ja levy on epävakaa.
 
 ## Sähköposti-ilmoitukset
 

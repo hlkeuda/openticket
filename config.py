@@ -7,14 +7,16 @@ def bool_env(name: str, default: str = "0") -> bool:
 
 
 class Config:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    DATA_DIR = os.environ.get("DATA_DIR", BASE_DIR)
     SECRET_KEY = os.environ.get("SECRET_KEY", "change-me-in-production")
     DATABASE_URL = os.environ.get(
-        "DATABASE_URL", "sqlite:///" + os.path.join(os.path.dirname(__file__), "openticket.db")
+        "DATABASE_URL", "sqlite:///" + os.path.join(DATA_DIR, "openticket.db")
     )
     SQLALCHEMY_DATABASE_URI = DATABASE_URL.replace("postgres://", "postgresql://")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    UPLOAD_DIR = os.environ.get("UPLOAD_DIR", os.path.join(os.path.dirname(__file__), "uploads"))
+    UPLOAD_DIR = os.environ.get("UPLOAD_DIR", os.path.join(DATA_DIR, "uploads"))
     MAX_CONTENT_LENGTH = int(os.environ.get("MAX_ATTACHMENT_MB", "10")) * 1024 * 1024
 
     BASE_URL = os.environ.get("BASE_URL", "http://localhost:5000")
